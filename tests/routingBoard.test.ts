@@ -97,6 +97,9 @@ describe('routing board reading', () => {
       maxRetryCredentials: 0,
     });
     expect(readRoutingSettings({ routing: { strategy: 'bogus' } }).strategy).toBe('round-robin');
+    expect(readRoutingSettings({ routing: { strategy: 'reset-soonest' } }).strategy).toBe(
+      'reset-soonest'
+    );
   });
 
   test('expands groups with key overrides, compat providers and credentials', () => {
@@ -428,10 +431,10 @@ describe('route preview', () => {
     expect(loading.tiers[0].members[0].state).toBe('unknown');
   });
 
-  test('fill-first has no fixed split', () => {
+  test.each(['fill-first', 'reset-soonest'] as const)('%s has no fixed split', (strategy) => {
     const current = board();
     const draft = draftFromBoard(current);
-    draft.settings = { ...draft.settings, strategy: 'fill-first' };
+    draft.settings = { ...draft.settings, strategy };
     const preview = resolveRoute(current, draft, catalog, null, 0);
     expect(preview.tiers[0].state).toBe('active');
     expect(preview.tiers[0].members[0].share).toBeNull();

@@ -157,6 +157,7 @@ describe('v8 visual config contract', () => {
     ['force prefix', { forceModelPrefix: true }, { 'force-model-prefix': true }],
     ['cooling', { disableCooling: true }, { cooldown: { 'disable-cooling': true } }],
     ['strategy', { routingStrategy: 'fill-first' }, { strategy: 'fill-first' }],
+    ['weekly reset strategy', { routingStrategy: 'reset-soonest' }, { strategy: 'reset-soonest' }],
     ['session affinity', { routingSessionAffinity: true }, { 'session-affinity': true }],
     ['affinity TTL', { routingSessionAffinityTTL: '1h' }, { 'session-affinity-ttl': '1h' }],
   ];
@@ -229,6 +230,7 @@ routing:
       ['wrr', 'weighted-round-robin'],
       ['fillfirst', 'fill-first'],
       ['ff', 'fill-first'],
+      ['reset-soonest', 'reset-soonest'],
       [undefined, 'round-robin'],
     ] as const) {
       expect(parseRoutingStrategy(input)).toBe(expected);
